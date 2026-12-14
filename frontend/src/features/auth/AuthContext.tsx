@@ -9,18 +9,20 @@ import {
 import type { User } from '../../types';
 import {
   login as apiLogin,
+  register as apiRegister,
   logout as apiLogout,
   getMe,
   saveTokens,
   clearTokens,
 } from './services/authService';
-import { setAccessToken, refreshAccessToken } from '../../services/api';
+import { refreshAccessToken } from '../../services/api';
 
 interface AuthContextValue {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<User>;
+  register: (email: string, password: string, name?: string) => Promise<User>;
   logout: () => Promise<void>;
   updateUser: (updated: User) => void;
 }
@@ -58,6 +60,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return res.user;
   }, []);
 
+  const register = useCallback(async (email: string, password: string, name?: string): Promise<User> => {
+    const res = await apiRegister({ email, password, name });
+    saveTokens({ accessToken: res.accessToken, refreshToken: res.refreshToken });
+    setUser(res.user);
+    return res.user;
+  }, []);
+
   const updateUser = useCallback((updated: User) => {
     setUser(updated);
   }, []);
@@ -82,6 +91,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isAuthenticated: user !== null,
         isLoading,
         login,
+        register,
         logout,
         updateUser,
       }}
