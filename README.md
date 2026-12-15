@@ -4,7 +4,7 @@ Temel hazır, sen ürününe odaklan: giriş, roller ve yönetim paneli hazır g
 
 ![React 19](https://img.shields.io/badge/React-19-61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-blue) ![Express](https://img.shields.io/badge/Express-4-black) ![Prisma](https://img.shields.io/badge/Prisma-5-2D3748) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1) ![Lisans MIT](https://img.shields.io/badge/Lisans-MIT-green)
 
-![saas-sablonu: Temel hazır. Sen ürününe odaklan.](docs/vitrin/01-kapak.png)
+![saas-sablonu: Temel hazır. Sen ürününe odaklan.](docs/vitrin/anim-temel-hazir.gif)
 
 ## Neden
 
@@ -27,9 +27,15 @@ Bu şablonun üstüne kurulmuş gerçek bir uygulama: [yardim-takip-sistemi](htt
 - Özellik bazlı klasör yapısı; backend'de her modül controller, service, route ve schema dosyalarından oluşur
 - shadcn/ui bileşenleri, telefonda açılır menü
 
+### Kullanımda
+
+Giriş, süper admin özeti, kullanıcı arama, durum filtresi ve yeni kullanıcı oluşturma; uygulamanın kendisinden, uydurma veriyle kaydedildi.
+
+![Gerçek kullanım: giriş, arama, filtre, kullanıcı oluşturma](docs/vitrin/anim-kullanim.gif)
+
 ## Yeni modül 4 adımda
 
-![Yeni modül 4 adımda: fatura örneği](docs/vitrin/03-yeni-modul.png)
+![Yeni modül 4 adımda: fatura örneği](docs/vitrin/anim-yeni-modul.gif)
 
 1. `backend/src/modules/<modül>/` altına `controller.ts`, `service.ts`, `route.ts`, `schema.ts` ekle (mevcut `users` modülü örnek olarak kopyalanabilir). Tablo gerekiyorsa `backend/prisma/schema.prisma`'ya model ekleyip `npm run prisma:migrate` çalıştır.
 2. `backend/src/routes/index.ts` içinde `router.use('/<modül>', ...)` ile kaydet; rol gerekiyorsa `authenticate` ve `authorize(...)` ara katmanlarını kullan.
